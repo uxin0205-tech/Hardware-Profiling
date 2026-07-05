@@ -12,6 +12,7 @@
 ## 工作原則
 
 - 先釐清 dataflow、interface、buffer ownership、latency、bandwidth，再動 RTL/HLS 或 software。
+- 目前以 profiling 為主
 - 只修改和當前請求直接相關的檔案。
 - 不傳 raw 1080p60 frame over Wi-Fi；Wi-Fi 只傳 bbox、keypoints、feature、track ID、trajectory 等 compact result。
 - 優先使用 PL streaming video preprocessing，避免不必要的 Python full-frame read/copy。
@@ -25,6 +26,10 @@
 - benchmark：回報 command、input、raw output 重點與限制。
 - HLS/RTL：有工具時跑 C simulation、synthesis、lint 或 simulation；沒有工具時明確說未驗證。
 - 文件：不要把假設寫成已確認結果。
+
+## 執行位置 (本機位置)
+- vivado : "C:\Xilinx\2025.1\Vivado\bin\vivado.bat"
+- vitis : "C:\Xilinx\2025.1\Vitis\bin\vitis.bat"
 
 ## 主要專案
 

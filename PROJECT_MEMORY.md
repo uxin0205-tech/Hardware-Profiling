@@ -27,12 +27,12 @@ GoPro / Camera HDMI 1080p60
 重要假設：
 
 - input resolution：1920 x 1080。
-- frame rate：60 FPS。
+- destination frame rate：60 FPS。
 - software format：uint8 RGB NumPy array。
 - hardware internal format：AXI4-Stream video。
 - expected pixel format：RGB888。
 - raw 1080p60 RGB888 bandwidth：約 373 MB/s。
-- Wi-Fi 假設：約 9 MB/s。
+- Wi-Fi 假設：約 9 MB/s(實際約 0.5-1 MB/s )。
 - raw frames 不可透過 Wi-Fi 傳輸。
 
 目前 prototype repository：
@@ -49,6 +49,7 @@ edge_ai_pynq_system/
 - DDR 只放必要的 resized YOLO tensor，並明確定義 buffer ownership。
 - 第一階段由 PS 負責 postprocess 與 compact packetization。
 - 第一階段由 Host 負責全域 multi-camera reasoning。
+- 先完成各部分的profiling
 - ViTPose acceleration 先做 profiling/feasibility，視為高風險候選。
 
 ## Wi-Fi / UDP profiling artifacts
@@ -66,7 +67,7 @@ edge_ai_pynq_system/
 
 ## 2026-07-05 project board / notebook-first update
 
-- Phase 1 IP-first 實作以 `Zynq UltraScale+ PYNQ-ZU Development Board (xczu5eg-sfvc784-1-e)` 為目標板。
+- 實作以 `Zynq UltraScale+ PYNQ-ZU Development Board (xczu5eg-sfvc784-1-e)` 為目標板。
 - 目前 Vivado project 路徑：`C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\vivado\phase1_ip_bd\phase1_ip_bd.xpr`。
 - 後續 board-side Python workflow 採用 **Jupyter Notebook first**：overlay 載入、TPG / VPSS / VDMA 設定、DDR buffer 讀回、Wi-Fi 修復、demo 驗證，優先整理成 notebook cell，放到 PYNQ Jupyter 的 `uxin chen` 工作資料夾。
 - `.py` 檔保留為可測試 backend / legacy script，不再作為初學操作的第一入口；給使用者的入口應是 `.ipynb` runbook。

@@ -27,9 +27,16 @@
 - HLS/RTL：有工具時跑 C simulation、synthesis、lint 或 simulation；沒有工具時明確說未驗證。
 - 文件：不要把假設寫成已確認結果。
 
-## 執行位置 (本機位置)
+## 可使用工具執行位置&板子控制位置 (本機位置)
 - vivado : "C:\Xilinx\2025.1\Vivado\bin\vivado.bat"
 - vitis : "C:\Xilinx\2025.1\Vitis\bin\vitis.bat"
+- JupterNotebook 位置 : "http://192.168.3.1:9090/tree/uxin%20chen"
+
+## PASSWORD
+- JupterNotebook :xilinx
+- WiFi : SSID -> hplab
+-  WiFi : password -> hplab0000
+
 
 ## 主要專案
 

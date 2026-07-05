@@ -1,0 +1,24 @@
+PHASE1_BD_LAYOUT_START
+project=C:/Users/uxin0/hardware profiling/hardware_imple/phase1_ip_first/vivado/phase1_ip_bd/phase1_ip_bd.xpr
+bd=C:/Users/uxin0/hardware profiling/hardware_imple/phase1_ip_first/vivado/phase1_ip_bd/phase1_ip_bd.srcs/sources_1/bd/phase1_ip_bd/phase1_ip_bd.bd
+
+Visual grouping guide:
+1. Video data path: v_tpg_0 -> axis_register_slice_src -> axis_data_fifo_src -> v_proc_ss_0 -> axis_data_fifo_out -> axi_vdma_0
+2. AXI-Lite control path: zynq_ultra_ps_e_0/M_AXI_HPM0_FPD -> smartconnect_ctrl -> TPG/VPSS/VDMA control ports
+3. DDR write path: axi_vdma_0/M_AXI_S2MM and v_proc_ss_0/m_axi_mm -> smartconnect_mem -> zynq_ultra_ps_e_0/S_AXI_HPC0_FPD
+4. Clock/reset: zynq_ultra_ps_e_0/pl_clk0 and proc_sys_reset_0 fan out to all PL IP
+
+Cells:
+  /axi_vdma_0
+  /axis_data_fifo_out
+  /axis_data_fifo_src
+  /axis_register_slice_src
+  /proc_sys_reset_0
+  /smartconnect_ctrl
+  /smartconnect_mem
+  /v_proc_ss_0
+  /v_tpg_0
+  /zynq_ultra_ps_e_0
+regenerate_bd_layout -routing completed
+
+PHASE1_BD_LAYOUT_PASS

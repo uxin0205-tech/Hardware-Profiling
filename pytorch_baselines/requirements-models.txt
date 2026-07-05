@@ -1,0 +1,9 @@
+﻿# Model/GPU stack packages. Torch CUDA is installed separately by install_torch_cuda.ps1.
+# onnxruntime-gpu 1.26.0 is pinned because 1.27.0 requested CUDA 13 DLLs on this host.
+onnxruntime-gpu==1.26.0
+onnxscript
+transformers
+accelerate
+safetensors
+timm
+ultralytics

@@ -1,0 +1,11 @@
+name,MB/frame,MB/s,Mbps,fits_wifi,fits_ethernet,fits_usb3,fits_ddr
+1080p60 RGB888,6.220800,373.248000,2985.984,no,no,yes,yes
+1080p60 BGR888,6.220800,373.248000,2985.984,no,no,yes,yes
+1080p60 YUV422,4.147200,248.832000,1990.656,no,no,yes,yes
+1080p60 NV12,3.110400,186.624000,1492.992,no,no,yes,yes
+640x640 RGB888 @ 60FPS,1.228800,73.728000,589.824,no,yes,yes,yes
+320x320 RGB888 @ 60FPS,0.307200,18.432000,147.456,no,yes,yes,yes
+256x192 RGB888 @ 60FPS,0.147456,8.847360,70.779,yes,yes,yes,yes
+bbox-only result @ 60FPS,0.000256,0.015360,0.123,yes,yes,yes,yes
+keypoints result @ 60FPS,0.001024,0.061440,0.492,yes,yes,yes,yes
+feature-vector result @ 60FPS,0.004096,0.245760,1.966,yes,yes,yes,yes

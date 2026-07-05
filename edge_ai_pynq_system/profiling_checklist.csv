@@ -1,0 +1,11 @@
+stage,where,risk,measurement,budget_check,next_action
+HDMI input / capture path,PL video IP,clock/reset/frame-boundary mistakes,"AXI4-Stream testbench, frame counter, tuser/tlast waveform checks",must preserve 1080p60 stream timing,verify HDMI-like stream source and frame markers
+PS-side frame copy,PS/DDR,full-frame copies waste bandwidth and latency,NumPy copy benchmark,compare p95 to 16.67 ms and 33.33 ms,run benchmarks/numpy_opencv/benchmark.py
+RGB/BGR conversion,"PS first, PL target",full-frame cvtColor may become preprocessing bottleneck,OpenCV color-convert benchmark,compare p95 to frame budgets,move to PL if PS cost is high
+Resize / letterbox 1080p to 640x640,"PS baseline, PL scaler target",OpenCV resize can exceed 60 FPS budget,OpenCV resize benchmark,"16.67 ms for 60 FPS, 33.33 ms for 30 FPS",study Video Processing Subsystem / Scaler IP
+DDR / VDMA / tensor buffer ownership,PL + DDR + PS control,stride/cache/ping-pong ownership errors,"bandwidth estimate, descriptor review, transfer timing",avoid repeated full-frame DDR round trips,"define buffer A/B owner, stride, alignment, cache policy"
+YOLO inference,DPU / accelerator placeholder,YOLO11m latency not proven on board,DPU/accelerator latency benchmark; initial FLOPs estimate,board latency must fit selected 30/60 FPS mode,record model summary and compile path
+YOLO postprocess / NMS,PS first,many boxes can make control-heavy postprocess slow,synthetic YOLO output benchmark,postprocess must not stall tensor buffers,measure representative output sizes before PL rewrite
+Person crop / ROI generation,"PS baseline, PL candidate",cost scales with detected person count,"crop/resize benchmark for N_person = 1,2,4,8",include N_person multiplier in latency table,add person-count rows to report
+ViTPose per-person inference,Host/PS feasibility first,T_pose_total = N_person * T_pose_per_person,software latency or model static analysis,do not treat as constant frame latency,keep as high-risk bottleneck candidate
+Wi-Fi compact result transmission,PS Wi-Fi + Host,raw frame impossible; compact result jitter/loss still matters,iperf3 and fake compact-result stream,packet rate must handle 30/60 FPS result traffic,reuse UDP result-stream benchmark

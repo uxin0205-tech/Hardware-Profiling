@@ -1,0 +1,10 @@
+﻿# Common utilities for baseline/profiling/ONNX experiments.
+# Torch itself is installed by install_torch_cuda.ps1 or install_torch_cpu.ps1.
+# ONNXRuntime GPU is installed by install_model_stack.ps1.
+numpy
+pandas
+tqdm
+opencv-python
+pillow
+matplotlib
+onnx

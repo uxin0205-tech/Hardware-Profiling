@@ -1,0 +1,295 @@
+PHASE1_FULL_VERIFICATION_START
+ROOT C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first
+OK package script exists
+OK contract script exists
+RUN C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\package_pynq_overlay.bat
+  PHASE1_PYNQ_OVERLAY_PACKAGE_DONE C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\..\export\pynq_overlay
+OK package script exit 0
+RUN C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\run_verify_phase1_contract.bat
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\create_phase1_ip_bd.tcl 5614
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\phase1_ip_bd.hwh 433160
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\phase1_ip_bd.bit 7797868
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\phase1_ip_bd.hwh 433160
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\phase1_ip_bd.xsa 2469323
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\pynq_overlay\phase1_ip_bd.bit 7797868
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\pynq_overlay\phase1_ip_bd.hwh 433160
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\pynq_overlay\phase1_overlay_smoke.py 1276
+  OK file: C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\export\pynq_overlay\phase1_overlay_bringup.py 5250
+  OK token: TPG 8-bit component
+  OK token: TPG 3 components
+  OK token: AXIS RGB888 3 bytes
+  OK token: VPSS 8-bit component
+  OK token: VPSS 3 components
+  OK token: VPSS 1 sample/clock
+  OK token: VDMA S2MM enabled
+  OK token: VDMA MM2S disabled
+  OK token: VDMA frame stores
+  OK token: PS AXI-Lite master path
+  OK token: PS DDR HPC path
+  OK token: TPG stream output
+  OK token: VPSS stream output
+  OK token: VDMA stream sink
+  OK address: axi_vdma_0 0xA0000000
+  OK address: v_tpg_0 0xA0010000
+  OK address: v_proc_ss_0 0xA0100000
+  OK VDMA offset: S2MM_VDMACR 0x30
+  OK VDMA offset: S2MM_VDMASR 0x34
+  OK VDMA offset: S2MM_VSIZE 0xA0
+  OK VDMA offset: S2MM_HSIZE 0xA4
+  OK VDMA offset: S2MM_FRMDLY_STRIDE 0xA8
+  OK VDMA offset: S2MM_SA1 0xAC
+  OK VDMA offset: S2MM_SA2 0xB0
+  OK VDMA offset: S2MM_SA3 0xB4
+  INFO runtime_contract: PYNQ must program VPSS output 640x640 RGB888
+  INFO runtime_contract: VDMA S2MM VSIZE=640 HSIZE=1920 STRIDE=1920
+  INFO runtime_contract: VDMA S2MM frame stores=3, SA1/SA2/SA3 use three 640x640x3 buffers
+  INFO board_gate: DDR frame content is not proven until PYNQ board run
+  PHASE1_CONTRACT_PASS
+OK contract verifier exit 0
+OK offline board overlay test script exists
+RUN C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\run_offline_board_overlay_tests.bat
+  PHASE1_OFFLINE_BOARD_TEST_START
+  RUN C:\Users\uxin0\AppData\Local\Programs\Python\Python312\python.exe C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\analyze_board_overlay_results.py C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_smoke_pass.json --expect smoke
+    PHASE1_BOARD_ANALYZE_START C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_smoke_pass.json status= SMOKE_PASS
+    OK overlay_loaded true
+    OK ip_dict contains axi_vdma
+    OK ip_dict contains v_tpg
+    OK ip_dict contains v_proc_ss
+    OK allocated_frames count 3
+    OK allocated frame 0 shape [640, 640, 3]
+    OK allocated frame 0 dtype uint8
+    OK allocated frame 0 has physical address
+    OK allocated frame 1 shape [640, 640, 3]
+    OK allocated frame 1 dtype uint8
+    OK allocated frame 1 has physical address
+    OK allocated frame 2 shape [640, 640, 3]
+    OK allocated frame 2 dtype uint8
+    OK allocated frame 2 has physical address
+    OK status SMOKE_PASS
+    PHASE1_BOARD_ANALYZE_PASS
+  OK expected_exit json=mock_smoke_pass.json should_pass=True
+  RUN C:\Users\uxin0\AppData\Local\Programs\Python\Python312\python.exe C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\analyze_board_overlay_results.py C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_verify_pass.json --expect verify
+    PHASE1_BOARD_ANALYZE_START C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_verify_pass.json status= VERIFY_PASS
+    OK overlay_loaded true
+    OK ip_dict contains axi_vdma
+    OK ip_dict contains v_tpg
+    OK ip_dict contains v_proc_ss
+    OK allocated_frames count 3
+    OK allocated frame 0 shape [640, 640, 3]
+    OK allocated frame 0 dtype uint8
+    OK allocated frame 0 has physical address
+    OK allocated frame 1 shape [640, 640, 3]
+    OK allocated frame 1 dtype uint8
+    OK allocated frame 1 has physical address
+    OK allocated frame 2 shape [640, 640, 3]
+    OK allocated frame 2 dtype uint8
+    OK allocated frame 2 has physical address
+    OK status VERIFY_PASS
+    OK VDMA S2MM status has no error bits
+    OK VDMA VSIZE 640
+    OK VDMA HSIZE 1920
+    OK VDMA STRIDE 1920
+    OK verified frame count 3
+    OK verified frame 0 shape [640, 640, 3]
+    OK verified frame 0 dtype uint8
+    OK verified frame 0 nonzero content
+    OK verified frame 1 shape [640, 640, 3]
+    OK verified frame 1 dtype uint8
+    OK verified frame 1 nonzero content
+    OK verified frame 2 shape [640, 640, 3]
+    OK verified frame 2 dtype uint8
+    OK verified frame 2 nonzero content
+    OK frame hashes show update/diversity
+    PHASE1_BOARD_ANALYZE_PASS
+  OK expected_exit json=mock_verify_pass.json should_pass=True
+  RUN C:\Users\uxin0\AppData\Local\Programs\Python\Python312\python.exe C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\analyze_board_overlay_results.py C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_verify_bad_shape.json --expect verify
+    PHASE1_BOARD_ANALYZE_START C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_verify_bad_shape.json status= VERIFY_PASS
+    OK overlay_loaded true
+    OK ip_dict contains axi_vdma
+    OK ip_dict contains v_tpg
+    OK ip_dict contains v_proc_ss
+    OK allocated_frames count 3
+    OK allocated frame 0 shape [640, 640, 3]
+    OK allocated frame 0 dtype uint8
+    OK allocated frame 0 has physical address
+    OK allocated frame 1 shape [640, 640, 3]
+    OK allocated frame 1 dtype uint8
+    OK allocated frame 1 has physical address
+    OK allocated frame 2 shape [640, 640, 3]
+    OK allocated frame 2 dtype uint8
+    OK allocated frame 2 has physical address
+    OK status VERIFY_PASS
+    OK VDMA S2MM status has no error bits
+    OK VDMA VSIZE 640
+    OK VDMA HSIZE 1920
+    OK VDMA STRIDE 1920
+    OK verified frame count 3
+    OK verified frame 0 shape [640, 640, 3]
+    OK verified frame 0 dtype uint8
+    OK verified frame 0 nonzero content
+    FAIL verified frame 1 bad shape [639, 640, 3]
+    OK verified frame 1 dtype uint8
+    OK verified frame 1 nonzero content
+    OK verified frame 2 shape [640, 640, 3]
+    OK verified frame 2 dtype uint8
+    OK verified frame 2 nonzero content
+    OK frame hashes show update/diversity
+    PHASE1_BOARD_ANALYZE_FAIL errors=1
+  OK expected_exit json=mock_verify_bad_shape.json should_pass=False
+  RUN C:\Users\uxin0\AppData\Local\Programs\Python\Python312\python.exe C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\scripts\analyze_board_overlay_results.py C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_verify_no_update.json --expect verify
+    PHASE1_BOARD_ANALYZE_START C:\Users\uxin0\hardware profiling\hardware_imple\phase1_ip_first\reports\offline_board_tests\mock_verify_no_update.json status= VERIFY_PASS
+    OK overlay_loaded true
+    OK ip_dict contains axi_vdma
+    OK ip_dict contains v_tpg
+    OK ip_dict contains v_proc_ss
+    OK allocated_frames count 3
+    OK allocated frame 0 shape [640, 640, 3]
+    OK allocated frame 0 dtype uint8
+    OK allocated frame 0 has physical address
+    OK allocated frame 1 shape [640, 640, 3]
+    OK allocated frame 1 dtype uint8
+    OK allocated frame 1 has physical address
+    OK allocated frame 2 shape [640, 640, 3]
+    OK allocated frame 2 dtype uint8
+    OK allocated frame 2 has physical address
+    OK status VERIFY_PASS
+    OK VDMA S2MM status has no error bits
+    OK VDMA VSIZE 640
+    OK VDMA HSIZE 1920
+    OK VDMA STRIDE 1920
+    OK verified frame count 3
+    OK verified frame 0 shape [640, 640, 3]
+    OK verified frame 0 dtype uint8
+    OK verified frame 0 nonzero content
+    OK verified frame 1 shape [640, 640, 3]
+    OK verified frame 1 dtype uint8
+    OK verified frame 1 nonzero content
+    OK verified frame 2 shape [640, 640, 3]
+    OK verified frame 2 dtype uint8
+    OK verified frame 2 nonzero content
+    FAIL frame hashes do not show diversity; frame update is not proven
+    PHASE1_BOARD_ANALYZE_FAIL errors=1
+  OK expected_exit json=mock_verify_no_update.json should_pass=False
+  PHASE1_OFFLINE_BOARD_TEST_PASS
+OK offline board overlay tests exit 0
+OK scripts/create_phase1_ip_bd.tcl exists
+OK scripts/create_phase1_ip_bd.tcl size >= 1000
+OK scripts/apply_phase1_bd_layout.tcl exists
+OK scripts/apply_phase1_bd_layout.tcl size >= 1000
+OK scripts/run_apply_phase1_bd_layout.bat exists
+OK scripts/run_apply_phase1_bd_layout.bat size >= 100
+OK scripts/build_phase1_bitstream_nospace.tcl exists
+OK scripts/build_phase1_bitstream_nospace.tcl size >= 1000
+OK scripts/run_build_phase1_bitstream_nospace.bat exists
+OK scripts/run_build_phase1_bitstream_nospace.bat size >= 100
+OK scripts/package_pynq_overlay.bat exists
+OK scripts/package_pynq_overlay.bat size >= 100
+OK scripts/run_verify_phase1_contract.bat exists
+OK scripts/run_verify_phase1_contract.bat size >= 100
+OK scripts/verify_phase1_contract.py exists
+OK scripts/verify_phase1_contract.py size >= 1000
+OK scripts/analyze_board_overlay_results.py exists
+OK scripts/analyze_board_overlay_results.py size >= 1000
+OK scripts/run_analyze_board_results.bat exists
+OK scripts/run_analyze_board_results.bat size >= 100
+OK scripts/offline_board_overlay_test.py exists
+OK scripts/offline_board_overlay_test.py size >= 1000
+OK scripts/run_offline_board_overlay_tests.bat exists
+OK scripts/run_offline_board_overlay_tests.bat size >= 100
+OK scripts/run_board_overlay_preflight.ps1 exists
+OK scripts/run_board_overlay_preflight.ps1 size >= 1000
+OK scripts/run_board_overlay_smoke.ps1 exists
+OK scripts/run_board_overlay_smoke.ps1 size >= 1000
+OK scripts/run_board_overlay_verify.ps1 exists
+OK scripts/run_board_overlay_verify.ps1 size >= 1000
+OK pynq/phase1_overlay_smoke.py exists
+OK pynq/phase1_overlay_smoke.py size >= 100
+OK pynq/phase1_overlay_bringup.py exists
+OK pynq/phase1_overlay_bringup.py size >= 1000
+OK pynq/phase1_board_overlay_verify.py exists
+OK pynq/phase1_board_overlay_verify.py size >= 1000
+OK export/phase1_ip_bd.bit exists
+OK export/phase1_ip_bd.bit size >= 1000
+OK export/phase1_ip_bd.hwh exists
+OK export/phase1_ip_bd.hwh size >= 1000
+OK export/phase1_ip_bd.xsa exists
+OK export/phase1_ip_bd.xsa size >= 1000
+OK export/pynq_overlay/phase1_ip_bd.bit exists
+OK export/pynq_overlay/phase1_ip_bd.bit size >= 1000
+OK export/pynq_overlay/phase1_ip_bd.hwh exists
+OK export/pynq_overlay/phase1_ip_bd.hwh size >= 1000
+OK export/pynq_overlay/phase1_overlay_smoke.py exists
+OK export/pynq_overlay/phase1_overlay_smoke.py size >= 100
+OK export/pynq_overlay/phase1_overlay_bringup.py exists
+OK export/pynq_overlay/phase1_overlay_bringup.py size >= 1000
+OK export/pynq_overlay/phase1_board_overlay_verify.py exists
+OK export/pynq_overlay/phase1_board_overlay_verify.py size >= 1000
+OK reports/build_phase1_bitstream_nospace.log exists
+OK reports/build_phase1_bitstream_nospace.log size >= 1000
+OK Python AST scripts/verify_phase1_contract.py
+OK Python AST scripts/analyze_board_overlay_results.py
+OK Python AST scripts/offline_board_overlay_test.py
+OK Python AST pynq/phase1_overlay_smoke.py
+OK Python AST pynq/phase1_overlay_bringup.py
+OK Python AST pynq/phase1_board_overlay_verify.py
+OK Python AST export/pynq_overlay/phase1_overlay_smoke.py
+OK Python AST export/pynq_overlay/phase1_overlay_bringup.py
+OK Python AST export/pynq_overlay/phase1_board_overlay_verify.py
+OK scripts/run_board_overlay_preflight.ps1 uses ssh.exe
+OK scripts/run_board_overlay_preflight.ps1 checks pynq import
+OK scripts/run_board_overlay_preflight.ps1 checks TCP 22
+OK scripts/run_board_overlay_smoke.ps1 uses ssh.exe
+OK scripts/run_board_overlay_smoke.ps1 uses scp.exe
+OK scripts/run_board_overlay_smoke.ps1 runs board verifier
+OK scripts/run_board_overlay_verify.ps1 uses ssh.exe
+OK scripts/run_board_overlay_verify.ps1 uses scp.exe
+OK scripts/run_board_overlay_verify.ps1 runs board verifier
+OK Markdown files discovered
+OK docs/AGENTS.md contains Chinese prose
+OK docs/block_design_ip_guide.md contains Chinese prose
+OK docs/hwh_address_map.md contains Chinese prose
+OK docs/ip_first_architecture.md contains Chinese prose
+OK docs/ip_learning_runbook.md contains Chinese prose
+OK docs/notebook_first_board_runbook.md contains Chinese prose
+OK docs/phase1_contract_verification.md contains Chinese prose
+OK docs/pynq_board_overlay_verification.md contains Chinese prose
+OK docs/pynq_overlay_runbook.md contains Chinese prose
+OK docs/runtime_vpss_vdma_yolo_guide.md contains Chinese prose
+OK docs/vitis_usage_runbook.md contains Chinese prose
+OK reports/ip_first_decision_report.md contains Chinese prose
+OK reports/ip_first_validate_report.md contains Chinese prose
+OK reports/phase1_board_connection_report.md contains Chinese prose
+OK reports/phase1_final_implementation_report.md contains Chinese prose
+OK Vivado log marker PHASE1_IP_BD_VALIDATE_PASS
+OK Vivado log marker Bitgen Completed Successfully.
+OK Vivado log marker write_bitstream completed successfully
+OK Vivado log marker PHASE1_BITSTREAM_EXPORT_DONE
+OK Vivado no ERROR marker
+OK Vivado no CRITICAL WARNING marker
+OK package copy matches export/phase1_ip_bd.bit -> export/pynq_overlay/phase1_ip_bd.bit
+OK package copy matches export/phase1_ip_bd.hwh -> export/pynq_overlay/phase1_ip_bd.hwh
+OK package copy matches pynq/phase1_overlay_smoke.py -> export/pynq_overlay/phase1_overlay_smoke.py
+OK package copy matches pynq/phase1_overlay_bringup.py -> export/pynq_overlay/phase1_overlay_bringup.py
+OK package copy matches pynq/phase1_board_overlay_verify.py -> export/pynq_overlay/phase1_board_overlay_verify.py
+OK HWH address axi_vdma_0=0xA0000000
+OK HWH address v_tpg_0=0xA0010000
+OK HWH address v_proc_ss_0=0xA0100000
+OK block design IP guide exists
+OK block design IP guide mentions TPG
+OK block design IP guide mentions VPSS
+OK block design IP guide mentions VDMA
+OK block design IP guide mentions AXI4-Stream
+OK block design IP guide mentions AXI4-Lite
+OK block design IP guide mentions regenerate_bd_layout
+OK runtime VPSS VDMA YOLO guide exists
+OK runtime guide mentions runtime
+OK runtime guide mentions VPSS
+OK runtime guide mentions VDMA
+OK runtime guide mentions DDR
+OK runtime guide mentions allocate
+OK runtime guide mentions physical_address
+OK runtime guide mentions invalidate
+OK runtime guide mentions YOLO
+OK offline board overlay test marker pass
+INFO board_gate PYNQ board-side DDR frame content remains unverified on this host
+PHASE1_FULL_VERIFICATION_PASS

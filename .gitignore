@@ -1,0 +1,37 @@
+﻿# Vivado generated/intermediate state
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.jou
+*.backup.log
+*.rpt
+*.wdb
+*.vcd
+*.pb
+
+# Vivado run/cache folders; regenerate from xpr/bd/scripts
+**/.Xil/
+**/*.cache/
+**/*.gen/
+**/*.hw/
+**/*.ip_user_files/
+**/*.runs/
+**/*.sim/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local board/runtime outputs
+hardware_imple/phase1_ip_first/reports/offline_board_tests/
+hardware_imple/phase1_ip_first/reports/board_outputs/
+
+# Simulation/build binaries
+hardware_imple/phase1_mvp/reports/xsim_work/
+*.exe
+*.dbg
+*.sdb
+
+# Duplicate local test export; canonical deploy package is export/jupyter_uxin_chen
+hardware_imple/phase1_ip_first/export/test_hdmi/

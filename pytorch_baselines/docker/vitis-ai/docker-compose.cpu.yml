@@ -1,0 +1,12 @@
+name: vitis-ai-pytorch-cpu
+
+services:
+  vitis-ai:
+    image: xilinx/vitis-ai-pytorch-cpu:ubuntu2004-3.5.0.306
+    working_dir: /workspace/pytorch_baselines
+    stdin_open: true
+    tty: true
+    volumes:
+      - type: bind
+        source: ${VITIS_AI_PROJECT_ROOT:?Run scripts/open_vitis_ai_cpu.ps1 or set VITIS_AI_PROJECT_ROOT first.}
+        target: /workspace/pytorch_baselines

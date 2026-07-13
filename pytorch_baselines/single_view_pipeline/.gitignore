@@ -1,0 +1,13 @@
+# Model/runtime artifacts are intentionally distributed out of band.
+weights/
+data/
+single_view_pipeline_profile/
+
+*.pt
+*.pth
+*.onnx
+*.xmodel
+*.MP4
+*.mp4
+*.pstats
+*_results.json

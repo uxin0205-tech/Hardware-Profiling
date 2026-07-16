@@ -50,3 +50,7 @@ python .\scripts\smoke_torch_env.py
 - 本機 baseline：PyTorch FP32/FP16 inference timing、模型輸入尺寸與 preprocessing latency。
 - 通用部署格式：ONNX export、ONNXRuntime dynamic/static quantization smoke test。
 - PYNQ-ZU/DPU：不要在 Windows venv 內硬塞 Vitis AI；之後用官方 Vitis AI Docker/WSL 或板端流程處理。
+
+## Vitis AI Docker
+
+已建立獨立 CPU Docker 環境，用於 Vitis AI quantizer、compiler 與 XIR 工具。請閱讀 [docker/vitis-ai/README.md](docker/vitis-ai/README.md)。
